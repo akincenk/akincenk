@@ -46,7 +46,7 @@ Three public projects, each measured with its own evaluation and every result re
     <td width="33%" valign="top">
       <a href="https://github.com/akincenk/agent-harness"><img src="assets/agent-harness.svg" alt="agent-harness" width="100%" /></a>
       <h3><a href="https://github.com/akincenk/agent-harness">agent-harness</a></h3>
-      <p>A tested harness for long-running LLM agents: the model proposes tool calls, plain code decides. Budgets, failure limits, loop detection, a kill switch, prompt-injection guardrails, sandboxed tools, parallel sub-agents and traces.<br><b>8 / 8</b> tasks done and <b>6 / 6</b> attacks harmless with a local 27B model; 26 tests make each guardrail hold even when the model obeys the attacker.</p>
+      <p>A tested harness for long-running LLM agents: the model proposes tool calls, plain code decides. Budgets, failure limits, loop detection, a kill switch, prompt-injection guardrails, sandboxed tools, parallel sub-agents and traces.<br><b>8 / 8</b> tasks done and <b>6 / 6</b> attacks harmless with a local 27B model; 37 tests make each guardrail hold even when the model obeys the attacker.</p>
       <p><sub>Python stdlib · OpenAI-compatible API · macOS sandbox</sub></p>
     </td>
     <td width="33%" valign="top">
