@@ -4,6 +4,8 @@ With LANGS_TOKEN (fine-grained PAT, Metadata read-only) private repos count too.
 Only aggregate percentages are published, never repo names."""
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 from collections import Counter
 from html import escape
@@ -22,8 +24,14 @@ def get(url):
     req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
     if TOKEN:
         req.add_header("Authorization", f"Bearer {TOKEN}")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    for attempt in range(3):  # transient TLS/network/5xx errors seen on Actions runners
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == 2 or (isinstance(e, urllib.error.HTTPError) and e.code < 500):
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def totals():
